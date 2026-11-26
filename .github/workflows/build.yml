@@ -17,12 +17,19 @@ jobs:
           python-version: "3.12"
       - run: pip install pyinstaller
       - run: pyinstaller --onefile --windowed --name MagicDescriptor magic_descriptor.py
+      - name: Comprimir (los .zip se bloquean menos que los .exe)
+        run: Compress-Archive -Path dist/MagicDescriptor.exe -DestinationPath dist/MagicDescriptor.zip
+        shell: pwsh
       - uses: actions/upload-artifact@v4
         with:
           name: MagicDescriptor-windows
-          path: dist/MagicDescriptor.exe
+          path: |
+            dist/MagicDescriptor.exe
+            dist/MagicDescriptor.zip
       - name: Publicar en Releases (solo con tag v*)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/MagicDescriptor.exe
+          files: |
+            dist/MagicDescriptor.exe
+            dist/MagicDescriptor.zip
