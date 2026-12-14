@@ -1,4 +1,4 @@
-name: Build Windows exe
+name: Build Windows y Mac
 on:
   push:
     tags: ["v*"]
@@ -15,8 +15,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyinstaller
+      - run: pip install pyinstaller certifi
       - run: pyinstaller --onefile --windowed --name MagicDescriptor magic_descriptor.py
+      - run: pyinstaller --onefile --windowed --name MazoAMSE mazo_a_mse.py
+      - name: Probar MazoAMSE
+        shell: pwsh
+        run: |
+          Set-Content mazo.txt "1 Sol Ring"
+          Start-Process -Wait dist/MazoAMSE.exe -ArgumentList "mazo.txt","prueba.mse-set"
+          if (-not (Test-Path prueba.mse-set)) { throw "no se creo el set" }
       - name: Comprimir (los .zip se bloquean menos que los .exe)
         run: Compress-Archive -Path dist/MagicDescriptor.exe -DestinationPath dist/MagicDescriptor.zip
         shell: pwsh
@@ -26,6 +33,7 @@ jobs:
           path: |
             dist/MagicDescriptor.exe
             dist/MagicDescriptor.zip
+            dist/MazoAMSE.exe
       - name: Publicar en Releases (solo con tag v*)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
@@ -33,3 +41,37 @@ jobs:
           files: |
             dist/MagicDescriptor.exe
             dist/MagicDescriptor.zip
+            dist/MazoAMSE.exe
+            dist/MazoAMSE.exe
+
+  mac:
+    strategy:
+      matrix:
+        include:
+          - runner: macos-latest
+            name: MazoAMSE-mac-AppleSilicon
+          - runner: macos-15-intel
+            name: MazoAMSE-mac-Intel
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller certifi
+      - run: pyinstaller --onedir --windowed --name MazoAMSE mazo_a_mse.py
+      - name: Probar
+        run: |
+          echo "1 Sol Ring" > mazo.txt
+          dist/MazoAMSE.app/Contents/MacOS/MazoAMSE mazo.txt prueba.mse-set
+          test -f prueba.mse-set
+      - run: ditto -c -k --keepParent dist/MazoAMSE.app ${{ matrix.name }}.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.name }}.zip
+      - name: Publicar en Releases (solo con tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.name }}.zip

@@ -3,6 +3,7 @@
 Usa la API de Scryfall. Solo libreria estandar de Python.
 """
 import json
+import os
 import re
 import threading
 import time
@@ -11,6 +12,13 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from tkinter import ttk, messagebox
+
+# En los ejecutables (sobre todo en Mac) Python no encuentra los certificados del sistema.
+try:
+    import certifi
+    os.environ.setdefault("SSL_CERT_FILE", certifi.where())
+except ImportError:
+    pass
 
 API = "https://api.scryfall.com"
 HEADERS = {

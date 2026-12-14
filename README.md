@@ -23,7 +23,15 @@ Pega un mazo y crea un `.mse-set` para Magic Set Editor (Magic Pack M15) con una
 ya rellena. Solo falta poner la foto y cambiar la plantilla.
 
 En Linux, ejecuta `./instalar.sh` una vez y tendrás "Mazo a MSE" en el menú de aplicaciones y en el escritorio.
-En Windows, doble clic en `mazo_a_mse.py` (con Python instalado).
+En Windows y Mac no hace falta Python: baja el archivo de
+[la última versión](https://github.com/TheIronfoxX/MagicDescriptor/releases/latest):
+
+- **Windows:** `MazoAMSE.exe`. Si sale SmartScreen: "Más información" > "Ejecutar de todas formas".
+- **Mac:** `MazoAMSE-mac-AppleSilicon.zip` (chip M1 o posterior) o `MazoAMSE-mac-Intel.zip`.
+  Descomprime y abre `MazoAMSE`. La primera vez macOS lo bloquea: Ajustes del Sistema >
+  Privacidad y seguridad > "Abrir igualmente".
+
+Para abrir el `.mse-set` hace falta Magic Set Editor con el Magic Pack M15.
 
 `python mazo_a_mse.py` abre la ventana. Sin ventana: `python mazo_a_mse.py mazo.txt mazo.mse-set`.
 
