@@ -17,6 +17,16 @@ Si SmartScreen avisa: "Más información" > "Ejecutar de todas formas".
 ## Linux
 `python magic_descriptor.py` (necesita tkinter: `sudo pacman -S tk`).
 
+## Mazo a MSE (`mazo_a_mse.py`)
+
+Pega un mazo y crea un `.mse-set` para Magic Set Editor (Magic Pack M15) con una carta de cada,
+ya rellena. Solo falta poner la foto y cambiar la plantilla.
+
+En Linux, ejecuta `./instalar.sh` una vez y tendrás "Mazo a MSE" en el menú de aplicaciones y en el escritorio.
+En Windows, doble clic en `mazo_a_mse.py` (con Python instalado).
+
+`python mazo_a_mse.py` abre la ventana. Sin ventana: `python mazo_a_mse.py mazo.txt mazo.mse-set`.
+
 ## Publicar una versión nueva (.exe)
 
 Tras cambiar el código, GitHub Actions compila el `.exe` de Windows y lo publica en Releases:

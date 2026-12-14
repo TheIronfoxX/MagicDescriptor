@@ -20,10 +20,10 @@ HEADERS = {
 _last_call = 0.0
 
 
-def _request(url, data=None):
-    """GET/POST con limite de ~10 peticiones/segundo (pide Scryfall)."""
+def _request(url, data=None, tries=4):
+    """GET/POST con limite de 2 peticiones/segundo y reintento (pide Scryfall)."""
     global _last_call
-    wait = 0.1 - (time.time() - _last_call)
+    wait = 0.5 - (time.time() - _last_call)
     if wait > 0:
         time.sleep(wait)
     _last_call = time.time()
@@ -39,6 +39,9 @@ def _request(url, data=None):
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return None
+        if e.code == 429 and tries > 1:
+            time.sleep(int(e.headers.get("Retry-After") or 30))
+            return _request(url, data, tries - 1)
         raise
 
 
