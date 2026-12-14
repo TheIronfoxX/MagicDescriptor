@@ -12,7 +12,8 @@ Exec=python3 "$dir/mazo_a_mse.py"
 Path=$dir
 Icon=applications-games
 Terminal=false
-Categories=Game;Utility;
+Categories=Game;
+Keywords=mazo;magic;mtg;mse;cartas;deck;
 FIN
 desk=$(xdg-user-dir DESKTOP 2>/dev/null)
 if [ -d "$desk" ] && [ "$desk" != "$HOME" ]; then
