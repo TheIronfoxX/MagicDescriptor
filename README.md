@@ -27,7 +27,9 @@ En Windows y Mac no hace falta Python: baja el archivo de
 [la última versión](https://github.com/TheIronfoxX/MagicDescriptor/releases/latest):
 
 - **Windows:** `MazoAMSE.exe`. Si sale SmartScreen: "Más información" > "Ejecutar de todas formas".
-- **Mac:** `MazoAMSE-mac-AppleSilicon.zip` (chip M1 o posterior) o `MazoAMSE-mac-Intel.zip`.
+- **Mac (lo más fácil):** pega en Terminal
+  `curl -fsSL https://raw.githubusercontent.com/TheIronfoxX/MagicDescriptor/main/instalar-mac.sh | sh`
+- **Mac (a mano):** `MazoAMSE-mac-AppleSilicon.zip` (chip M1 o posterior) o `MazoAMSE-mac-Intel.zip`.
   Descomprime y abre `MazoAMSE`. La primera vez macOS lo bloquea: Ajustes del Sistema >
   Privacidad y seguridad > "Abrir igualmente".
 
